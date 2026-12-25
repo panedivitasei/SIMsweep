@@ -8,7 +8,7 @@
 @property (nonatomic, readonly) NSString *label;
 @end
 
-@interface NSObject (SIMSweepPlan)
+@interface NSObject (SIMsweepPlan)
 @property (nonatomic, readonly) NSString *iccid;
 @property (nonatomic, readonly) NSString *phoneNumber;
 @property (nonatomic, readonly) CTUserLabel *userLabel;

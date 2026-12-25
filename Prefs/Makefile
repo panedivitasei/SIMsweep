@@ -4,12 +4,12 @@ THEOS_PACKAGE_SCHEME = rootless
 
 include $(THEOS)/makefiles/common.mk
 
-BUNDLE_NAME = SIMSweepPrefs
+BUNDLE_NAME = SIMsweepPrefs
 
-SIMSweepPrefs_FILES = SIMSweepRootListController.m
-SIMSweepPrefs_CFLAGS = -fobjc-arc -Wall
-SIMSweepPrefs_LDFLAGS = -F. -framework Preferences
-SIMSweepPrefs_FRAMEWORKS = UIKit
-SIMSweepPrefs_INSTALL_PATH = /Library/PreferenceBundles
+SIMsweepPrefs_FILES = SIMsweepRootListController.m
+SIMsweepPrefs_CFLAGS = -fobjc-arc -Wall
+SIMsweepPrefs_LDFLAGS = -F. -framework Preferences
+SIMsweepPrefs_FRAMEWORKS = UIKit
+SIMsweepPrefs_INSTALL_PATH = /Library/PreferenceBundles
 
 include $(THEOS_MAKE_PATH)/bundle.mk

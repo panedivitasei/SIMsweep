@@ -29,13 +29,13 @@ jobs:
           dpkg-deb -f packages/*.deb
           dpkg-deb -c packages/*.deb
           dpkg-deb -x packages/*.deb out
-          for bin in $(find out -name SIMSweep.dylib -o -name SIMSweepPrefs -type f); do
+          for bin in $(find out -name SIMsweep.dylib -o -name SIMsweepPrefs -type f); do
             lipo "$bin" -verify_arch arm64 arm64e
             otool -fh "$bin"
             otool -L "$bin"
             otool -l "$bin" | grep -A2 LC_RPATH || true
           done
-          test "$(find out -name SIMSweep.dylib -o -name SIMSweepPrefs -type f | wc -l)" -eq 2
+          test "$(find out -name SIMsweep.dylib -o -name SIMsweepPrefs -type f | wc -l)" -eq 2
       - uses: actions/upload-artifact@v4
         with:
           name: package-${{ matrix.scheme }}

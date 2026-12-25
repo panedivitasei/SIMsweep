@@ -1,12 +1,12 @@
-# SIMSweep
+# SIMsweep
 
-iOS sometimes keeps showing a SIM or eSIM entry after it has been removed, usually as `Used as "..."` with `No SIM`. SIMSweep allows you to hide SIM entries you're not using. 
+iOS sometimes keeps showing a SIM or eSIM entry after it has been removed, usually as `Used as "..."` with `No SIM`. SIMsweep allows you to hide SIM entries you're not using. 
 
 ## Usage
 
-Open **Settings > SIMSweep** to hide your SIM entries.
+Open **Settings > SIMsweep** to hide your SIM entries.
 
-SIMSweep only hides entries. It does not delete an eSIM, delete an entry, turn off a line or change your cellular settings.
+SIMsweep only hides entries. It does not delete an eSIM, delete an entry, turn off a line or change your cellular settings.
 
 ## Install
 

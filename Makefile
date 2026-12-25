@@ -5,11 +5,11 @@ INSTALL_TARGET_PROCESSES = Preferences
 
 include $(THEOS)/makefiles/common.mk
 
-TWEAK_NAME = SIMSweep
+TWEAK_NAME = SIMsweep
 
-SIMSweep_FILES = Tweak.m
-SIMSweep_CFLAGS = -fobjc-arc -Wall
-SIMSweep_FRAMEWORKS = Foundation
+SIMsweep_FILES = Tweak.m
+SIMsweep_CFLAGS = -fobjc-arc -Wall
+SIMsweep_FRAMEWORKS = Foundation
 
 include $(THEOS_MAKE_PATH)/tweak.mk
 

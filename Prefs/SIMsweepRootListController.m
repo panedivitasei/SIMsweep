@@ -24,14 +24,14 @@ extern NSString *const PSTableCellSubtitleTextKey;
 - (NSString *)localizedPhoneNumber:(NSString *)number context:(id)context;
 @end
 
-@interface SIMSweepRootListController : PSListController
+@interface SIMsweepRootListController : PSListController
 @end
 
-static NSString *const kPlanKey = @"SIMSweepPlan";
+static NSString *const kPlanKey = @"SIMsweepPlan";
 // Mirrors PSSwitchCell from the PSCellType enum.
 static const long long kSwitchCell = 6;
 
-@implementation SIMSweepRootListController
+@implementation SIMsweepRootListController
 
 // Formats the MSISDN via the private telephony cache.
 - (NSString *)numberForPlan:(id)plan {

@@ -1,0 +1,10 @@
+{
+	entry = {
+		bundle = SIMsweepPrefs;
+		cell = PSLinkCell;
+		detail = SIMsweepRootListController;
+		icon = "icon.png";
+		isController = 1;
+		label = SIMsweep;
+	};
+}
