@@ -1,0 +1,43 @@
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scheme: rootless
+            theos: theos/theos
+          - scheme: roothide
+            theos: roothide/theos
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          brew install ldid dpkg make xz
+          git clone --quiet --depth 1 --recurse-submodules --shallow-submodules "https://github.com/${{ matrix.theos }}.git" "$RUNNER_TEMP/theos"
+          echo "THEOS=$RUNNER_TEMP/theos" >> "$GITHUB_ENV"
+          echo "$(brew --prefix make)/libexec/gnubin" >> "$GITHUB_PATH"
+      - run: make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=${{ matrix.scheme }}
+      - run: |
+          dpkg-deb -f packages/*.deb
+          dpkg-deb -c packages/*.deb
+          dpkg-deb -x packages/*.deb out
+          for bin in $(find out -name SIMSweep.dylib -o -name SIMSweepPrefs -type f); do
+            lipo "$bin" -verify_arch arm64 arm64e
+            otool -fh "$bin"
+            otool -L "$bin"
+            otool -l "$bin" | grep -A2 LC_RPATH || true
+          done
+          test "$(find out -name SIMSweep.dylib -o -name SIMSweepPrefs -type f | wc -l)" -eq 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-${{ matrix.scheme }}
+          path: packages/*.deb
+          if-no-files-found: error
