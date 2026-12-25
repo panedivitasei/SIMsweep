@@ -4,7 +4,7 @@ iOS sometimes keeps showing a SIM or eSIM entry after it has been removed, usual
 
 ## Usage
 
-Open **Settings > SIMsweep** to hide your SIM entries.
+Open **Settings > General > SIMsweep** to hide your SIM entries.
 
 SIMsweep only hides entries. It does not delete an eSIM, delete an entry, turn off a line or change your cellular settings.
 
